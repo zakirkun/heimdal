@@ -22,8 +22,8 @@
     "tailwind-merge": "2.5.5"
   },
   "devDependencies": {
-    "@types/react": "19.0.2",
-    "react": "19.0.0",
+    "@types/react": "19.2.14",
+    "react": "19.2.5",
     "typescript": "5.7.2"
   },
   "peerDependencies": {
