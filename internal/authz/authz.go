@@ -18,6 +18,7 @@ import (
 
 	"github.com/casbin/casbin/v2"
 	"github.com/casbin/casbin/v2/model"
+	"github.com/casbin/casbin/v2/persist"
 	"github.com/coreos/go-oidc/v3/oidc"
 )
 
@@ -97,7 +98,7 @@ func (v *Verifier) VerifyIDToken(ctx context.Context, rawIDToken string) (*Claim
 // NewEnforcer builds a Casbin enforcer with the domain-scoped RBAC model.
 // Policies are loaded from the provided adapter (e.g., gorm-adapter-v3
 // connected to Postgres).
-func NewEnforcer(adapter casbin.Adapter) (*casbin.Enforcer, error) {
+func NewEnforcer(adapter persist.Adapter) (*casbin.Enforcer, error) {
 	m, err := model.NewModelFromString(CasbinModel)
 	if err != nil {
 		return nil, fmt.Errorf("casbin model: %w", err)

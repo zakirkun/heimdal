@@ -59,6 +59,8 @@ data/
 proto/gen/
 apps/dashboard/.next/
 apps/dashboard/next-env.d.ts
+*.tsbuildinfo
+tsconfig.tsbuildinfo
 
 # Test
 coverage.out
