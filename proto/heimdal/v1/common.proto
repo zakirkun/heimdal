@@ -1,0 +1,146 @@
+syntax = "proto3";
+
+package heimdal.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Severity levels aligned with common SIEM conventions.
+enum Severity {
+  SEVERITY_UNSPECIFIED = 0;
+  SEVERITY_INFO = 1;
+  SEVERITY_LOW = 2;
+  SEVERITY_MEDIUM = 3;
+  SEVERITY_HIGH = 4;
+  SEVERITY_CRITICAL = 5;
+}
+
+// Outcome of an action (auth, network, etc.).
+enum Outcome {
+  OUTCOME_UNSPECIFIED = 0;
+  OUTCOME_SUCCESS = 1;
+  OUTCOME_FAILURE = 2;
+  OUTCOME_UNKNOWN = 3;
+}
+
+// Tenant + environment labels carried on every record.
+message Labels {
+  string tenant_id = 1;
+  string environment = 2;
+  string sensor = 3;
+  map<string, string> custom = 4;
+}
+
+// MITRE ATT&CK mapping.
+message MitreAttack {
+  string tactic_id = 1;
+  string tactic = 2;
+  string technique_id = 3;
+  string technique = 4;
+  string subtechnique_id = 5;
+  string subtechnique = 6;
+}
+
+// Geo enrichment.
+message Geo {
+  string country_iso_code = 1;
+  string country_name = 2;
+  string city_name = 3;
+  string region_name = 4;
+  double latitude = 5;
+  double longitude = 6;
+  uint32 asn = 7;
+  string asn_org = 8;
+}
+
+// Network endpoint.
+message Endpoint {
+  string ip = 1;
+  uint32 port = 2;
+  string mac = 3;
+  string domain = 4;
+  uint64 bytes = 5;
+  uint64 packets = 6;
+  Geo geo = 7;
+}
+
+// User actor.
+message User {
+  string id = 1;
+  string name = 2;
+  string domain = 3;
+  repeated string groups = 4;
+  string email = 5;
+  string type = 6;  // e.g., admin, service, human
+}
+
+// Host/asset.
+message Host {
+  string id = 1;
+  string hostname = 2;
+  string os_family = 3;
+  string os_name = 4;
+  string os_version = 5;
+  string architecture = 6;
+  repeated string ip_addresses = 7;
+}
+
+// Process context.
+message Process {
+  int64 pid = 1;
+  string name = 2;
+  string command_line = 3;
+  int64 parent_pid = 4;
+  string parent_name = 5;
+  map<string, string> hash = 6; // md5, sha1, sha256
+}
+
+// File context.
+message File {
+  string path = 1;
+  string name = 2;
+  int64 size = 3;
+  map<string, string> hash = 4;
+  string mime_type = 5;
+}
+
+// HTTP context.
+message Http {
+  string method = 1;
+  string url = 2;
+  int32 status_code = 3;
+  string user_agent = 4;
+  string referrer = 5;
+  int64 request_bytes = 6;
+  int64 response_bytes = 7;
+}
+
+// DNS context.
+message Dns {
+  string question_name = 1;
+  string question_type = 2;
+  repeated string answers = 3;
+  repeated string resolved_ips = 4;
+  int32 response_code = 5;
+}
+
+// Threat indicator reference.
+message ThreatIndicator {
+  string type = 1;  // ip, domain, url, hash, email
+  string value = 2;
+  string confidence = 3;  // low, medium, high
+  repeated string sources = 4;
+  repeated string tags = 5;
+  google.protobuf.Timestamp first_seen = 6;
+  google.protobuf.Timestamp last_seen = 7;
+}
+
+// Heimdal-specific pipeline metadata.
+message HeimdalMeta {
+  string rule_id = 1;
+  string rule_name = 2;
+  string rule_version = 3;
+  repeated string pipeline = 4;
+  repeated string enrichments = 5;
+  string raw_ref = 6;  // reference to raw event storage
+  int32 score = 7;     // 0-100
+}

@@ -1,0 +1,25 @@
+go 1.22.7
+
+use (
+	./apps/engine-anomaly
+	./apps/engine-api
+	./apps/engine-assistant
+	./apps/engine-canary
+	./apps/engine-correlator
+	./apps/engine-enricher
+	./apps/engine-honeypot
+	./apps/engine-ingestor
+	./apps/engine-notifier
+	./apps/engine-parser
+	./apps/engine-retro
+	./apps/engine-scheduler
+	./apps/engine-soar
+	./apps/engine-ti
+	./internal/authz
+	./internal/clickhousex
+	./internal/hcs
+	./internal/natsx
+	./internal/otelx
+	./internal/rules
+	./internal/testutil
+)

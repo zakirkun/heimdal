@@ -1,0 +1,71 @@
+# Dependencies
+node_modules/
+.pnp.*
+.yarn/
+bun.lockb
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+.turbo/
+coverage/
+*.log
+
+# Go
+bin/
+vendor/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.sum
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Env & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+*.crt
+!test-*.pem
+secrets/
+
+# Docker
+deploy/compose/data/
+deploy/compose/.env
+
+# ClickHouse / Postgres data volumes
+data/
+
+# Generated
+proto/gen/
+apps/dashboard/.next/
+apps/dashboard/next-env.d.ts
+
+# Test
+coverage.out
+*.test.out
+
+# OpenCode / agent artifacts
+.opencode/
+.agents/
+skills-lock.json
+.turbo/

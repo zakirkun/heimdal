@@ -1,0 +1,31 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    project: heimdal
+
+scrape_configs:
+  - job_name: otel-collector
+    static_configs:
+      - targets: ["otel-collector:8889"]
+
+  # Heimdal service /metrics endpoints.
+  # In dev the services typically run on the host; adjust if you start
+  # them as compose services.
+  - job_name: heimdal-services
+    static_configs:
+      - targets:
+          - "host.docker.internal:9100"  # engine-api
+          - "host.docker.internal:9101"  # engine-ingestor
+          - "host.docker.internal:9102"  # engine-parser
+          - "host.docker.internal:9103"  # engine-enricher
+          - "host.docker.internal:9104"  # engine-correlator
+          - "host.docker.internal:9105"  # engine-anomaly
+          - "host.docker.internal:9106"  # engine-ti
+          - "host.docker.internal:9107"  # engine-soar
+          - "host.docker.internal:9108"  # engine-notifier
+          - "host.docker.internal:9109"  # engine-honeypot
+          - "host.docker.internal:9110"  # engine-canary
+          - "host.docker.internal:9111"  # engine-retro
+          - "host.docker.internal:9112"  # engine-assistant
+          - "host.docker.internal:9113"  # engine-scheduler

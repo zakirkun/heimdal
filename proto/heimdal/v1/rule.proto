@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package heimdal.v1;
+
+import "google/protobuf/timestamp.proto";
+import "heimdal/v1/common.proto";
+
+enum RuleFormat {
+  RULE_FORMAT_UNSPECIFIED = 0;
+  RULE_FORMAT_SIGMA = 1;
+  RULE_FORMAT_YARAL = 2;
+  RULE_FORMAT_HEIMDAL_NATIVE = 3;
+}
+
+enum RuleStatus {
+  RULE_STATUS_UNSPECIFIED = 0;
+  RULE_STATUS_DRAFT = 1;
+  RULE_STATUS_ENABLED = 2;
+  RULE_STATUS_DISABLED = 3;
+  RULE_STATUS_ARCHIVED = 4;
+}
+
+// Rule represents a detection rule regardless of source format.
+message Rule {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string author = 4;
+  string version = 5;
+
+  RuleFormat format = 10;
+  RuleStatus status = 11;
+  string source = 12; // raw rule content (YAML/DSL)
+
+  // Categorization.
+  repeated string tags = 20;
+  Severity severity = 21;
+  repeated MitreAttack mitre = 22;
+
+  // Scoring configuration.
+  int32 base_score = 30;
+  string decay_expression = 31; // e.g., "half_life=5m"
+
+  // Audit.
+  google.protobuf.Timestamp created_at = 40;
+  google.protobuf.Timestamp updated_at = 41;
+  string tenant_id = 42;
+}

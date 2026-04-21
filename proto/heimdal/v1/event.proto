@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package heimdal.v1;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+import "heimdal/v1/common.proto";
+
+// Event represents a normalized log/event record following the
+// Heimdal Common Schema (HCS), heavily inspired by ECS + OCSF.
+message Event {
+  // Unique ID of this event (ULID recommended).
+  string id = 1;
+
+  // Event timestamp (wire time).
+  google.protobuf.Timestamp timestamp = 2;
+
+  // When the event was ingested by Heimdal.
+  google.protobuf.Timestamp ingested_at = 3;
+
+  // Classification.
+  string kind = 4;      // event, alert, metric, state
+  string category = 5;  // authentication, network, process, file, dns, web, etc.
+  string type = 6;      // start, end, access, creation, deletion, ...
+  string action = 7;    // specific action: failed_login, dns_query, http_request
+  Outcome outcome = 8;
+  Severity severity = 9;
+  string dataset = 10;  // source dataset (e.g., sshd, nginx.access)
+
+  // Network.
+  Endpoint source = 20;
+  Endpoint destination = 21;
+  string network_protocol = 22;
+  string network_transport = 23;
+  string network_direction = 24;  // inbound, outbound, internal, external
+  string community_id = 25;
+
+  // Identity.
+  User user = 30;
+  Host host = 31;
+
+  // Process/file/http/dns payloads.
+  Process process = 40;
+  File file = 41;
+  Http http = 42;
+  Dns dns = 43;
+
+  // Threat + MITRE.
+  repeated MitreAttack mitre = 50;
+  repeated ThreatIndicator threat = 51;
+
+  // Heimdal-specific metadata.
+  HeimdalMeta heimdal = 60;
+
+  // Labels (tenant, env, sensor).
+  Labels labels = 70;
+
+  // Free-form tags.
+  repeated string tags = 80;
+
+  // Message / raw.
+  string message = 90;
+  string raw = 91;  // original log line (may be empty if stored externally)
+
+  // Additional structured fields not yet promoted to the schema.
+  google.protobuf.Struct extra = 100;
+}
+
+// Batch wrapper for efficient ingestion.
+message EventBatch {
+  repeated Event events = 1;
+  Labels labels = 2;
+}

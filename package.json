@@ -1,0 +1,35 @@
+{
+  "name": "heimdal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Heimdal SIEM - modern, self-hostable, privacy-first security information and event management",
+  "workspaces": [
+    "apps/dashboard",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "clean": "turbo run clean",
+    "infra:up": "docker compose -f deploy/compose/docker-compose.yml --env-file deploy/compose/.env up -d",
+    "infra:down": "docker compose -f deploy/compose/docker-compose.yml down",
+    "infra:logs": "docker compose -f deploy/compose/docker-compose.yml logs -f",
+    "infra:reset": "docker compose -f deploy/compose/docker-compose.yml down -v && bun run infra:up",
+    "proto:gen": "buf generate proto"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4",
+    "turbo": "2.3.3",
+    "typescript": "5.7.2"
+  },
+  "packageManager": "bun@1.2.10",
+  "engines": {
+    "bun": ">=1.2.0",
+    "node": ">=22.0.0"
+  }
+}

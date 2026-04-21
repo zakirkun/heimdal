@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package heimdal.v1;
+
+import "google/protobuf/timestamp.proto";
+import "heimdal/v1/common.proto";
+import "heimdal/v1/event.proto";
+
+enum AlertStatus {
+  ALERT_STATUS_UNSPECIFIED = 0;
+  ALERT_STATUS_OPEN = 1;
+  ALERT_STATUS_ACKED = 2;
+  ALERT_STATUS_CLOSED = 3;
+  ALERT_STATUS_SUPPRESSED = 4;
+  ALERT_STATUS_FALSE_POSITIVE = 5;
+}
+
+// Alert produced by correlation engine or anomaly detector.
+message Alert {
+  string id = 1;
+  google.protobuf.Timestamp created_at = 2;
+  google.protobuf.Timestamp updated_at = 3;
+
+  // What rule / detector generated it.
+  string rule_id = 10;
+  string rule_name = 11;
+  string rule_version = 12;
+  string source_engine = 13; // "correlator", "anomaly", "honeypot", "canary"
+
+  // Scoring.
+  int32 score = 20;           // 0-100 composite
+  double score_confidence = 21; // 0-1
+  Severity severity = 22;
+
+  // Context.
+  string title = 30;
+  string description = 31;
+  repeated string kill_chain = 32;
+  repeated MitreAttack mitre = 33;
+  repeated ThreatIndicator indicators = 34;
+
+  // Entities involved.
+  repeated User users = 40;
+  repeated Host hosts = 41;
+  repeated Endpoint source_endpoints = 42;
+  repeated Endpoint destination_endpoints = 43;
+
+  // Events that contributed to this alert.
+  repeated string event_ids = 50;
+  repeated Event sample_events = 51;
+
+  // Lifecycle.
+  AlertStatus status = 60;
+  string assignee = 61;
+  string resolution_note = 62;
+
+  // Labels.
+  Labels labels = 70;
+  repeated string tags = 71;
+
+  // SOAR actions taken.
+  repeated string playbook_runs = 80; // IDs of executed playbook runs
+}
+
+// AlertUpdate is emitted when an alert transitions state.
+message AlertUpdate {
+  string alert_id = 1;
+  AlertStatus previous_status = 2;
+  AlertStatus new_status = 3;
+  string actor = 4;
+  string note = 5;
+  google.protobuf.Timestamp at = 6;
+}

@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package heimdal.v1;
+
+import "heimdal/v1/event.proto";
+
+// Public ingestion service for external agents / shippers.
+service IngestService {
+  // Push a batch of already-structured events (fastest path).
+  rpc PushEvents(PushEventsRequest) returns (PushEventsResponse);
+
+  // Push raw log lines for parsing by the pipeline.
+  rpc PushRaw(PushRawRequest) returns (PushRawResponse);
+}
+
+message PushEventsRequest {
+  EventBatch batch = 1;
+}
+
+message PushEventsResponse {
+  uint32 accepted = 1;
+  uint32 rejected = 2;
+  repeated string errors = 3;
+}
+
+message RawLog {
+  string dataset = 1;
+  string source = 2;  // hostname, agent id, etc.
+  bytes payload = 3;  // raw bytes of the log line
+  map<string, string> labels = 4;
+}
+
+message PushRawRequest {
+  repeated RawLog logs = 1;
+}
+
+message PushRawResponse {
+  uint32 accepted = 1;
+  uint32 rejected = 2;
+  repeated string errors = 3;
+}

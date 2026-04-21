@@ -1,0 +1,22 @@
+version: v2
+managed:
+  enabled: true
+  override:
+    - file_option: go_package_prefix
+      value: github.com/heimdal/heimdal/proto/gen/go
+plugins:
+  - remote: buf.build/protocolbuffers/go:v1.36.0
+    out: proto/gen/go
+    opt:
+      - paths=source_relative
+  - remote: buf.build/grpc/go:v1.5.1
+    out: proto/gen/go
+    opt:
+      - paths=source_relative
+      - require_unimplemented_servers=false
+  - remote: buf.build/bufbuild/es:v2.2.2
+    out: packages/api-types/src/gen
+    opt:
+      - target=ts
+inputs:
+  - directory: proto
